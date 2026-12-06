@@ -2,6 +2,12 @@
 
 This repository contains the public FTC SDK for the BIOBUZZ (2026-2027) competition season.
 
+## Documentation
+
+Team documentation is in the [`docs`](docs/) folder. The published site is at [https://ftc-cyberpenguins.github.io/biobuzz_2026/](https://ftc-cyberpenguins.github.io/biobuzz_2026/).
+
+Start with the [Robot behaviors](docs/behaviors/index.md) pages. Write a plain-language description of what the robot should do before you write Kotlin code.
+
 ## Welcome!
 This GitHub repository contains the source code that is used to build an Android app to control a *FIRST* Tech Challenge competition robot.  To use this SDK, download/clone the entire project to your local computer.
 
