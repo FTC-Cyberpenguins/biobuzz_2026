@@ -3,8 +3,40 @@
 Welcome!
 
 This module, TeamCode, is the place where you will write/paste the code for your team's
-robot controller App. This module is currently empty (a clean slate) but the
-process for adding OpModes is straightforward.
+robot controller App. It starts with one small Kotlin example, `KotlinHelloOpMode.kt`.
+The process for adding more OpModes is straightforward.
+
+## Writing OpModes in Kotlin
+
+Team code is written in Kotlin. The TeamCode module applies the Kotlin Android
+plugin, so a `.kt` file is compiled in the same build as the FTC SDK's Java
+classes. You call those Java classes directly (`LinearOpMode`, `@TeleOp`,
+`telemetry`, `gamepad1`). There is no separate Kotlin version of the SDK.
+
+Add a new OpMode like this:
+
+1. Create a file that ends in `.kt` in
+   `TeamCode/src/main/java/org/firstinspires/ftc/teamcode/`.
+   The Kotlin plugin compiles `.kt` files in that folder. You do not need a
+   separate `src/main/kotlin` directory. The first line of the file must be
+   `package org.firstinspires.ftc.teamcode`.
+
+2. Declare a class that extends `LinearOpMode`, and put
+   `@TeleOp(name = "A name you will recognize")` above the class. The name in
+   quotes is what the Driver Station shows in the OpMode list.
+
+3. Copy `KotlinHelloOpMode.kt` in this folder as a starting point. It only
+   prints telemetry (a loop counter and the left stick). It never touches
+   hardware, so it runs even when the robot configuration is empty.
+
+4. `@Disabled` keeps an OpMode off the Driver Station list. Delete that line
+   when you want to run it.
+
+5. Build the TeamCode module. Gradle compiles the new `.kt` file with the
+   rest of the module.
+
+Leave the Kotlin JVM target at 1.8 in `TeamCode/build.gradle`. The SDK's Java
+is also compiled for Java 8, and the build stops if those two targets disagree.
 
 ## Creating your own OpModes
 
