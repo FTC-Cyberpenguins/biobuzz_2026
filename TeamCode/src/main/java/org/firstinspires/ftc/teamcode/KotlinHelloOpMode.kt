@@ -51,9 +51,9 @@ class KotlinHelloOpMode : LinearOpMode() {
         // LOOP. opModeIsActive() stays true only while this OpMode should keep
         // running. The SDK sets it to false when the driver presses STOP, and
         // when the match clock runs out.
-        // while (true) would ignore STOP. The controller could not end the
-        // program when the driver asked. Check opModeIsActive(), or call a
-        // helper that checks it, such as sleep().
+        // Check opModeIsActive() in the loop condition. while (true) would
+        // ignore STOP, so the controller could not end the program when the
+        // driver asked.
         while (opModeIsActive()) {
             loops += 1
 
@@ -68,8 +68,11 @@ class KotlinHelloOpMode : LinearOpMode() {
             telemetry.update()
 
             // Wait 50 ms so the counter climbs slowly enough to read.
-            // sleep() is a Java method on LinearOpMode. It returns early if
-            // the driver presses STOP, because it checks opModeIsActive() too.
+            // sleep() is a Java method on LinearOpMode. It only calls
+            // Thread.sleep. When the driver presses STOP, the SDK interrupts
+            // this thread, and sleep() returns early because of that interrupt.
+            // sleep() does not check opModeIsActive(). The loop ends on the
+            // next test of while (opModeIsActive()), which is now false.
             sleep(50)
         }
     }
