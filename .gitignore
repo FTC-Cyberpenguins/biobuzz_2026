@@ -79,3 +79,8 @@ lint/generated/
 lint/outputs/
 lint/tmp/
 # lint/reports/
+
+# Sphinx documentation builds
+_site/
+docs/_build/
+.venv/
