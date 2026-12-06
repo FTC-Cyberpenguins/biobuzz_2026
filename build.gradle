@@ -15,6 +15,11 @@ plugins {
     // Note for FTC Teams: Do not modify this yourself.
     id 'com.android.application' version '8.13.2' apply false
     id 'com.android.library' version '8.13.2' apply false
+    // Kotlin 2.3.21 is the newest 2.3 release whose tested range includes
+    // this project's Gradle 9.1.0 and Android Gradle Plugin 8.13.2.
+    // AGP 8.13.2 ships R8 8.13.19, which supports Kotlin 2.3.
+    // apply false: TeamCode opts in. FtcRobotController stays Java.
+    id 'org.jetbrains.kotlin.android' version '2.3.21' apply false
 }
 
 // This is now required because aapt2 has to be downloaded from the
